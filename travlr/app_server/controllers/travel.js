@@ -1,16 +1,23 @@
+const tripsEndpoint = 'http://localhost:3000/api/trips';
 
-var fs = require('fs');
+const travel = async (req, res, next) => {
+    try {
+        const response = await fetch(tripsEndpoint);
 
-var trips = JSON.parse(
-    fs.readFileSync('./data/trips.json', 'utf8')
-);
+        if (!response.ok) {
+            throw new Error(`API error: ${response.status}`);
+        }
 
-const travel = (req, res) => {
-    res.render('travel', {
-        title: 'Travlr Getaways - Travel',
-        isTravel: true,
-        trips: trips
-    });
+        const trips = await response.json();
+
+        res.render('travel', {
+            title: 'Travlr Getaways - Travel',
+            isTravel: true,
+            trips: trips
+        });
+    } catch (err) {
+        next(err);
+    }
 };
 
 module.exports = {
