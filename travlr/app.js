@@ -1,6 +1,6 @@
 var createError = require('http-errors');
 var express = require('express');
-require('./app_server/models/db');
+require('./app_api/models/db');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
@@ -8,7 +8,7 @@ var logger = require('morgan');
 var indexRouter = require('./routes/index');
 var usersRouter = require('./app_server/routes/users');
 var travelRouter = require('./app_server/routes/index');
-var apiRouter = require('./app_server/api');
+var apiRouter = require('./app_api/routes');
 var hbs = require('hbs');
 
 var app = express();
