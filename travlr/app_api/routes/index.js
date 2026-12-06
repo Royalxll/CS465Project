@@ -5,5 +5,7 @@ const tripsController = require('../controllers/tripsAPI');
 
 router.get('/trips', tripsController.tripsList);
 router.get('/trips/:tripCode', tripsController.tripsFindByCode);
+router.post('/trips', tripsController.tripsAddTrip);
+router.put('/trips/:tripCode', tripsController.tripsUpdateTrip);
 
 module.exports = router;
