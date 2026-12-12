@@ -17,9 +17,16 @@
 
     <p class="card-text" [innerHTML]="trip.description"></p>
 
-    <button class="btn btn-primary mt-3"
-        [routerLink]="['/edit-trip', trip.code]">
-  Edit Trip
-</button>
+  @if (isLoggedIn()) {
+  <button class="btn btn-primary mt-3"
+          [routerLink]="['/edit-trip', trip.code]">
+    Edit Trip
+  </button>
+
+   <button class="btn btn-danger mt-3 ms-2"
+          (click)="deleteTrip()">
+    Delete Trip
+  </button>
+}
   </div>
 </div>
